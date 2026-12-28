@@ -31,11 +31,14 @@
     </div>
 
     <div class="topbar-right">
+      <button class="hud-btn" id="btnReplay" title="Putar ulang video animasi slide ini (R)">
+        <span class="hud-tag">R</span> Replay
+      </button>
       <button class="hud-btn" id="btnTransition" title="Ganti gaya transisi (T)">
         <span class="hud-tag">T</span> <span id="transitionLabel">Blueprint</span>
       </button>
       <button class="hud-btn" id="btnQA" title="Lampiran Q&amp;A Opsional A–F (Q)">
-        <span class="hud-tag">Q</span> Q&amp;A (Opsional)
+        <span class="hud-tag">Q</span> Q&amp;A
       </button>
       <button class="hud-btn" id="btnNotes" title="Catatan Pembicara (N)">
         <span class="hud-tag">N</span> Notes
@@ -43,7 +46,7 @@
       <button class="hud-btn" id="btnLaser" title="Laser Pointer (L)">
         <span class="hud-tag">L</span> Laser
       </button>
-      <button class="hud-btn" id="btnGrid" title="Overview 15 Slide (G)">
+      <button class="hud-btn" id="btnGrid" title="Overview 14 Slide (G)">
         <span class="hud-tag">G</span> Grid
       </button>
       <button class="hud-btn" id="btnFullscreen" title="Layar Penuh (F)">
@@ -61,7 +64,7 @@
     <button class="rail-dot" data-slide="13" data-label="05 · Verdict &amp; Terima Kasih (13–14)" aria-label="Closing"><span></span></button>
   </nav>
 
-  <!-- Main Scaled 16:9 Live Interactive Stage -->
+  <!-- Main Exact 16:9 Stage -->
   <main class="stage-wrap" id="stageWrap">
     <div class="stage-frame" id="stageFrame">
       <span class="crosshair ch-tl" aria-hidden="true">+</span>
@@ -70,12 +73,24 @@
       <span class="crosshair ch-br" aria-hidden="true">+</span>
 
       <div class="slide-viewport mode-blueprint" id="slideViewport">
-        <!-- Live Interactive 1280x720 Scaled Slide Surface -->
-        <div class="slide-scaler" id="slideScaler">
-          <article class="slide-canvas" id="slideCanvas"></article>
+        <!-- Exact Canva Slide Surface (Image + Live MP4 Overlays + Interactive Hotspots) -->
+        <div class="slide-stage" id="slideStage">
+          <!-- Layer 1: Exact 1920x1080 Canva Slide Artwork (Slides 1, 3-14) -->
+          <img class="canva-slide-img" id="canvaSlideImg" src="slides/slide-01.webp" alt="Slide 1" decoding="async" />
+
+          <!-- Layer 2: Exact Canva-Style 5-Card Team Slide (Slide 2 Only, scaled uniformly 1280x720) -->
+          <div class="team-slide-scaler" id="teamSlideScaler" hidden>
+            <div class="team-slide-canvas" id="teamSlideCanvas"></div>
+          </div>
+
+          <!-- Layer 3: Live Canva MP4 Video Overlays (Exact Pixel-Matched Coordinates!) -->
+          <div class="video-layer" id="videoLayer"></div>
+
+          <!-- Layer 4: Contextual Interactive Hotspots & Per-Slide Ambient Badge -->
+          <div class="interactive-layer" id="interactiveLayer"></div>
         </div>
 
-        <!-- Blueprint Sweep Line -->
+        <!-- Blueprint Sweep Drafting Line -->
         <div class="blueprint-sweep" id="blueprintSweep" aria-hidden="true"></div>
 
         <!-- Architectural Chapter Portal Overlay -->
@@ -98,9 +113,23 @@
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div class="bottom-meta">
       <span id="bottomTitle">PAB-1: Pilot Data Hall Modular 500 kW IT</span>
-      <span class="shortcuts-hint">← → Slide 1–14 · Q Lampiran Opsional · N Notes · L Laser · G Grid · H Sembunyikan HUD</span>
+      <span class="shortcuts-hint">← → Slide 1–14 · R Replay Video · T Transisi · Q Lampiran · N Notes · L Laser · H Sembunyikan HUD</span>
     </div>
   </footer>
+
+  <!-- Contextual Interactive Simulator Modal (Opens cleanly without altering Canva slide layout!) -->
+  <div class="sim-modal" id="simModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sim-modal-card">
+      <div class="qa-modal-head">
+        <div>
+          <div class="modal-kicker" id="simModalKicker">SIMULASI INTERAKTIF LIVE</div>
+          <h3 id="simModalTitle">Simulator PAB-1</h3>
+        </div>
+        <button class="drawer-close" data-close="simModal">&times;</button>
+      </div>
+      <div class="sim-modal-body" id="simModalBody"></div>
+    </div>
+  </div>
 
   <!-- Optional Q&A Evidence Bank Modal (Lampiran A-F) -->
   <div class="qa-modal" id="qaModal" role="dialog" aria-modal="true" aria-hidden="true">
@@ -138,7 +167,7 @@
     </div>
   </aside>
 
-  <!-- Overview 15-Slide Grid Modal -->
+  <!-- Overview 14-Slide Grid Modal -->
   <div class="grid-modal" id="gridModal" aria-hidden="true">
     <div class="grid-modal-head">
       <div>
@@ -147,7 +176,7 @@
       </div>
       <button class="drawer-close" data-close="gridModal">&times;</button>
     </div>
-    <div class="slide-index-grid" id="slideIndexGrid"></div>
+    <div class="thumb-grid" id="thumbGrid"></div>
   </div>
 
   <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
