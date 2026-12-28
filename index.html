@@ -6,37 +6,36 @@
   <title>PAB-1: Pilot Data Hall Modular 500 kW IT — Kelompok 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Blueprint Background Grid -->
-  <div class="blueprint-bg" aria-hidden="true"></div>
+  <div class="blueprint-backdrop" aria-hidden="true"></div>
 
-  <!-- Top Minimal Chrome -->
+  <!-- Minimal Top Presentation Chrome -->
   <header class="topbar" id="topbar">
     <div class="topbar-left">
       <button class="brand-pill" id="btnHome" title="Kembali ke Slide 1">
         <span class="brand-mark">+</span>
-        <span class="brand-text">PAB-1 · KELOMPOK 2</span>
+        <span>PAB-1 · KELOMPOK 2</span>
       </button>
-      <div class="speaker-pill" id="speakerPill">
+      <div class="speaker-pill">
         <span class="speaker-dot"></span>
-        <span id="speakerLabel">Alonso · 0:00–2:55</span>
+        <span id="speakerLabel">Alonso · 0:00–0:20</span>
       </div>
     </div>
 
     <div class="topbar-center">
       <span class="chapter-crumb" id="chapterCrumb">01 · OPENING</span>
-      <span class="slide-counter" id="slideCounter">01 / 14</span>
+      <span class="slide-counter" id="slideCounter">01 / 15</span>
     </div>
 
     <div class="topbar-right">
       <button class="hud-btn" id="btnTransition" title="Ganti gaya transisi (T)">
         <span class="hud-tag">T</span> <span id="transitionLabel">Blueprint</span>
       </button>
-      <button class="hud-btn" id="btnQA" title="Buka Bank Bukti Q&amp;A Lampiran A–F (Q)">
-        <span class="hud-tag">Q</span> Q&amp;A
+      <button class="hud-btn" id="btnQA" title="Lampiran Q&amp;A Opsional A–F (Q)">
+        <span class="hud-tag">Q</span> Q&amp;A (Opsional)
       </button>
       <button class="hud-btn" id="btnNotes" title="Catatan Pembicara (N)">
         <span class="hud-tag">N</span> Notes
@@ -44,7 +43,7 @@
       <button class="hud-btn" id="btnLaser" title="Laser Pointer (L)">
         <span class="hud-tag">L</span> Laser
       </button>
-      <button class="hud-btn" id="btnGrid" title="Overview Semua Slide (G)">
+      <button class="hud-btn" id="btnGrid" title="Overview 15 Slide (G)">
         <span class="hud-tag">G</span> Grid
       </button>
       <button class="hud-btn" id="btnFullscreen" title="Layar Penuh (F)">
@@ -53,36 +52,30 @@
     </div>
   </header>
 
-  <!-- Left Vertical Chapter Rail (Inspired by Microplastic Hunter) -->
+  <!-- Left Vertical Chapter Rail -->
   <nav class="chapter-rail" id="chapterRail" aria-label="Navigasi Bab">
-    <button class="rail-dot active" data-slide="1" data-label="01 · Opening"><span></span></button>
-    <button class="rail-dot" data-slide="3" data-label="02 · Background &amp; Exec"><span></span></button>
-    <button class="rail-dot" data-slide="5" data-label="★ Golden Slide (Solusi–NPV)"><span></span></button>
-    <button class="rail-dot" data-slide="10" data-label="04 · SDM, Risiko &amp; EVM"><span></span></button>
-    <button class="rail-dot" data-slide="13" data-label="05 · Closing &amp; Verdict"><span></span></button>
-    <div class="rail-sep"></div>
-    <button class="rail-dot rail-qa" data-slide="15" data-label="Lampiran Q&amp;A (A–F)"><span></span></button>
+    <button class="rail-dot active" data-slide="1" data-label="01 · Opening &amp; Tim (1–3)" aria-label="Opening"><span></span></button>
+    <button class="rail-dot" data-slide="4" data-label="02 · Konteks 10 GW &amp; Exec (4–5)" aria-label="Background"><span></span></button>
+    <button class="rail-dot" data-slide="6" data-label="★ Golden Slide: Solusi–NPV (6–10)" aria-label="Golden Slide"><span></span></button>
+    <button class="rail-dot" data-slide="11" data-label="04 · RACI, Risiko &amp; EVM (11–13)" aria-label="Solution"><span></span></button>
+    <button class="rail-dot" data-slide="14" data-label="05 · Verdict &amp; Terima Kasih (14–15)" aria-label="Closing"><span></span></button>
   </nav>
 
-  <!-- Main 16:9 Stage with Blueprint Corner Crosshairs -->
+  <!-- Main Scaled 16:9 Live Interactive Stage -->
   <main class="stage-wrap" id="stageWrap">
     <div class="stage-frame" id="stageFrame">
-      <!-- Corner registration crosshairs -->
       <span class="crosshair ch-tl" aria-hidden="true">+</span>
       <span class="crosshair ch-tr" aria-hidden="true">+</span>
       <span class="crosshair ch-bl" aria-hidden="true">+</span>
       <span class="crosshair ch-br" aria-hidden="true">+</span>
 
-      <!-- Slide Layers (Double-buffered for smooth 60fps transitions) -->
-      <div class="slide-viewport" id="slideViewport">
-        <div class="slide-layer current" id="layerA">
-          <img id="imgA" src="slides/slide-01.webp" alt="Slide 1" decoding="async" />
-        </div>
-        <div class="slide-layer next" id="layerB">
-          <img id="imgB" src="" alt="" decoding="async" />
+      <div class="slide-viewport mode-blueprint" id="slideViewport">
+        <!-- Live Interactive 1280x720 Scaled Slide Surface -->
+        <div class="slide-scaler" id="slideScaler">
+          <article class="slide-canvas" id="slideCanvas"></article>
         </div>
 
-        <!-- Blueprint Drafting Sweep Line -->
+        <!-- Blueprint Sweep Line -->
         <div class="blueprint-sweep" id="blueprintSweep" aria-hidden="true"></div>
 
         <!-- Architectural Chapter Portal Overlay -->
@@ -95,7 +88,6 @@
         </div>
       </div>
 
-      <!-- Prev / Next Subtle Edge Controls -->
       <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Slide sebelumnya" title="Sebelumnya (←)">&#8249;</button>
       <button class="nav-arrow nav-next" id="btnNext" aria-label="Slide berikutnya" title="Berikutnya (→)">&#8250;</button>
     </div>
@@ -103,70 +95,64 @@
 
   <!-- Bottom Progress Rail -->
   <footer class="bottom-bar" id="bottomBar">
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div class="bottom-meta">
       <span id="bottomTitle">PAB-1: Pilot Data Hall Modular 500 kW IT</span>
-      <span class="shortcuts-hint">← → Navigasi · Q Lampiran · N Notes · L Laser · G Grid · H Sembunyikan HUD</span>
+      <span class="shortcuts-hint">← → Slide 1–15 · Q Lampiran Opsional · N Notes · L Laser · G Grid · H Sembunyikan HUD</span>
     </div>
   </footer>
 
-  <!-- Q&A Appendix Drawer -->
-  <aside class="drawer" id="qaDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <div class="drawer-kicker">BANK BUKTI TEKNIS</div>
-        <h3>Lampiran Q&amp;A Dosen (A–F)</h3>
+  <!-- Optional Q&A Evidence Bank Modal (Lampiran A-F) -->
+  <div class="qa-modal" id="qaModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="qa-modal-card">
+      <div class="qa-modal-head">
+        <div>
+          <div class="modal-kicker">BANK BUKTI Q&amp;A DOSEN (OPSIONAL · DI LUAR 15 SLIDE UTAMA)</div>
+          <h3>Lampiran Teknis A–F</h3>
+        </div>
+        <button class="drawer-close" data-close="qaModal">&times;</button>
       </div>
-      <button class="drawer-close" data-close="qaDrawer">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <button class="qa-return-btn" id="btnReturnMain">← Kembali ke Slide Inti Terakhir</button>
-      <div class="qa-list" id="qaList">
-        <button class="qa-item" data-slide="15"><span class="qa-badge">HUB</span><div><strong>Indeks Bank Bukti Q&amp;A</strong><small>Slide 15 · Ringkasan A–F</small></div></button>
-        <button class="qa-item" data-slide="16"><span class="qa-badge">A</span><div><strong>Model Finansial DCF (T0–T10)</strong><small>Slide 16 · NPV +423,1 rb · IRR 11,99%</small></div></button>
-        <button class="qa-item" data-slide="17"><span class="qa-badge">B</span><div><strong>Pohon WBS &amp; WBS Dictionary</strong><small>Slide 17 · Paket Kritis 3.4, 5.1–5.3, 6.1–6.2</small></div></button>
-        <button class="qa-item" data-slide="18"><span class="qa-badge">C</span><div><strong>TCO 10 Tahun &amp; Arus Kas B1–B6</strong><small>Slide 18 · TCO USD 9.184 rb · Puncak B5</small></div></button>
-        <button class="qa-item" data-slide="19"><span class="qa-badge">D</span><div><strong>Workload 6 Peran &amp; Comm Plan</strong><small>Slide 19 · Utilisasi 91,7% · 15/55 Kanal</small></div></button>
-        <button class="qa-item" data-slide="20"><span class="qa-badge">E</span><div><strong>Full 15-Risk Register (R01–R15)</strong><small>Slide 20 · 2 Kritis, 5 Tinggi, 8 Sedang</small></div></button>
-        <button class="qa-item" data-slide="21"><span class="qa-badge">F</span><div><strong>Rumus EVM W16 &amp; Alur CCB</strong><small>Slide 21 · SPI 0,929 · CPI 0,938 · EAC 4.606 rb</small></div></button>
+      <div class="qa-tabs" id="qaTabs">
+        <button class="qa-tab active" data-qa="A">A · DCF T0–T10</button>
+        <button class="qa-tab" data-qa="B">B · WBS Dictionary</button>
+        <button class="qa-tab" data-qa="C">C · TCO &amp; Arus Kas</button>
+        <button class="qa-tab" data-qa="D">D · Workload &amp; Comm</button>
+        <button class="qa-tab" data-qa="E">E · 15 Risk Register</button>
+        <button class="qa-tab" data-qa="F">F · Rumus EVM &amp; Checklist</button>
       </div>
+      <div class="qa-modal-body" id="qaModalBody"></div>
     </div>
-  </aside>
+  </div>
 
   <!-- Presenter Notes Drawer -->
-  <aside class="drawer drawer-notes" id="notesDrawer" aria-hidden="true">
+  <aside class="drawer" id="notesDrawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div class="drawer-kicker" id="notesSpeaker">CATATAN PEMBICARA</div>
+        <div class="modal-kicker" id="notesSpeaker">CATATAN PEMBICARA</div>
         <h3 id="notesSlideTitle">Slide 01</h3>
       </div>
       <button class="drawer-close" data-close="notesDrawer">&times;</button>
     </div>
     <div class="drawer-body">
-      <div class="notes-content" id="notesContent">Memuat catatan pembicara...</div>
+      <div class="notes-content" id="notesContent"></div>
     </div>
   </aside>
 
-  <!-- Overview Grid Modal -->
+  <!-- Overview 15-Slide Grid Modal -->
   <div class="grid-modal" id="gridModal" aria-hidden="true">
     <div class="grid-modal-head">
       <div>
-        <div class="drawer-kicker">NAVIGASI CEPAT</div>
-        <h3>Seluruh Slide PAB-1 (14 Inti + 7 Lampiran Q&amp;A)</h3>
+        <div class="modal-kicker">PETA PRESENTASI (15 SLIDE UTAMA SAMPAI TERIMA KASIH)</div>
+        <h3>Pilih Slide untuk Lompat Langsung</h3>
       </div>
       <button class="drawer-close" data-close="gridModal">&times;</button>
     </div>
-    <div class="grid-section-label">Slide Presentasi Inti (01 – 14)</div>
-    <div class="thumb-grid" id="thumbGridMain"></div>
-    <div class="grid-section-label">Bank Bukti Q&amp;A Dosen (15 – 21)</div>
-    <div class="thumb-grid" id="thumbGridQA"></div>
+    <div class="slide-index-grid" id="slideIndexGrid"></div>
   </div>
 
-  <!-- Laser Pointer Dot -->
   <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
 
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
