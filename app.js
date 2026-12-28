@@ -324,11 +324,11 @@
     draw();
   }
 
-  // ==================== SLIDE RENDERERS (1 TO 15 — 100% LIVE) ====================
+  // ==================== SLIDE RENDERERS (1 TO 14 — 100% LIVE, ENDING AT TERIMA KASIH) ====================
   function renderSlide(n) {
     stopAnimations();
     const s = D.slides[n - 1];
-    const darkSlides = new Set([6, 15]);
+    const darkSlides = new Set([5, 14]);
     canvasEl.className = `slide-canvas${darkSlides.has(n) ? ' theme-dark' : ''}`;
 
     if (n === 1) {
@@ -340,12 +340,12 @@
             <h1 class="cover-h1 rise d1">PAB-1: Pilot Data Hall Modular 500 kW IT</h1>
             <p class="cover-desc rise d2">Membuktikan kelayakan teknis &amp; finansial pilot modular 500 kW (4 rak × 125 kW) di kawasan PORTS–Pike, Piketon, Ohio dalam 24 minggu sebelum replikasi ekosistem AI skala 10 GW.</p>
             <div class="cover-agenda rise d3">
-              <div class="agenda-item" data-jump="4"><b>01 · 0:35–2:00</b><span>Konteks 2026 &amp; Exec Summary</span></div>
-              <div class="agenda-item" data-jump="6"><b>02 · 2:00–6:00</b><span>★ Golden Slide: Solusi, W17 &amp; NPV</span></div>
-              <div class="agenda-item" data-jump="11"><b>03 · 6:00–8:30</b><span>SDM RACI, Risiko &amp; EVM W16</span></div>
-              <div class="agenda-item" data-jump="14"><b>04 · 8:30–9:30</b><span>Keputusan GO &amp; Penutup</span></div>
+              <div class="agenda-item" data-jump="3"><b>01 · 0:30–2:00</b><span>Konteks 2026 &amp; Exec Summary</span></div>
+              <div class="agenda-item" data-jump="5"><b>02 · 2:00–6:00</b><span>★ Golden Slide: Solusi, W17 &amp; NPV</span></div>
+              <div class="agenda-item" data-jump="10"><b>03 · 6:00–8:30</b><span>SDM RACI, Risiko &amp; EVM W16</span></div>
+              <div class="agenda-item" data-jump="13"><b>04 · 8:30–9:30</b><span>Keputusan GO &amp; Penutup</span></div>
             </div>
-            <div class="cover-meta">Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. &nbsp;|&nbsp; Alonso · Bagus · Prana · Farhan (+ Mas Yanto Sponsor)</div>
+            <div class="cover-meta">Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. &nbsp;|&nbsp; Alonso · Bagus · Prana · Farhan · EXT-01 PORTS–Pike</div>
           </div>
           <div class="cover-right">
             <div class="live-canvas-box rise d2">
@@ -368,36 +368,33 @@
       return;
     }
 
-    if (n === 2 || n === 3) {
-      const members = n === 2 ? D.team4 : [...D.team4, D.sponsor5];
-      const cols = n === 2 ? 'grid-4' : 'grid-5';
-      const sub = n === 2
-        ? 'Empat anggota inti Kelompok 2 — klik kartu anggota untuk melompat langsung ke segmen presentasinya.'
-        : 'Tim inti Kelompok 2 bersama Pihak Sponsor External (05 — Mas Yanto) sebagai pemegang otorisasi Charter & Gate.';
+    if (n === 2) {
       canvasEl.innerHTML = `
         <div class="s-pad">
-          ${headerHTML(s, sub)}
+          ${headerHTML(s, 'Empat anggota inti Kelompok 2 bersama Eksternal Partner proyek asli (DOE · SODI & SB Energy + Vendor V1–V4). Klik kartu untuk lompat ke segmennya.')}
           <div class="s-body" style="justify-content:center;">
-            <div class="${cols}">
-              ${members.map((m, idx) => `
-                <div class="team-card rise d${(idx % 5) + 1}" data-jump="${m.jump}">
+            <div class="grid-5">
+              ${D.team.map((m, idx) => `
+                <div class="team-card rise d${idx + 1}" data-jump="${m.jump}">
+                  <div class="team-photo-wrap">
+                    <img src="${m.photo}" alt="${m.name}" />
+                    <span class="team-code-badge" style="background:${m.color}">${m.code}</span>
+                  </div>
                   <div class="team-top-bar" style="background:${m.color}"></div>
-                  <div class="team-avatar" style="background:${m.color}">${m.initials}</div>
-                  <div class="team-num">PERAN ${m.num}</div>
                   <div class="team-name">${m.name}</div>
-                  <div class="team-nim">NIM · ${m.nim}</div>
+                  <div class="team-nim">${m.nim}</div>
                   <div class="team-role">${m.role}</div>
-                  <div class="team-jump">Slide ${m.slides} →</div>
+                  <div class="team-jump">${m.code === 'EXT-01' ? 'Lihat Vendor & RACI →' : 'Slide ' + m.slides + ' →'}</div>
                 </div>`).join('')}
             </div>
           </div>
-          ${footerHTML('Seluruh segmen waktu selaras dengan panduan Manajemen Proyek Dr. I Ketut Agung Enriko.', n === 2 ? 'Slide 02 / 15' : 'Slide 03 / 15 · + Sponsor External')}
+          ${footerHTML('*DOE · SODI & SB Energy adalah sponsor kawasan nyata PORTS–Pike (Piketon, Ohio) bersama 4 vendor eksekusi V1–V4 (97,7% CAPEX).', 'Slide 02 / 14 · Tim & Partner')}
         </div>`;
       canvasEl.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => goTo(Number(el.dataset.jump))));
       return;
     }
 
-    if (n === 4) {
+    if (n === 3) {
       canvasEl.innerHTML = `
         <div class="s-pad">
           ${headerHTML(s, 'Investasi hyperscale butuh uji integrasi terukur: PAB-1 memodelkan 1 blok pilot modular 500 kW di Piketon, Ohio.')}
@@ -433,7 +430,7 @@
       return;
     }
 
-    if (n === 5) {
+    if (n === 4) {
       const rows = [
         ['TUJUAN PROYEK', '#0B3B42', '#F5F1E6', 'Membangun pilot data hall modular 500 kW IT (4 rak × 125 kW) di PORTS–Pike dengan seluruh sistem fasilitas teruji bersama.'],
         ['PROBLEM', '#C44B34', '#FFFFFF', 'Jadwal 24 minggu sangat ketat dengan titik temu konvergensi W17 (M&E, modul prefab, fiber) serta puncak kas B5 (34,6% BAC).'],
@@ -465,7 +462,7 @@
       return;
     }
 
-    if (n === 6) {
+    if (n === 5) {
       const curSys = D.systems.find(x => x.id === state.sysTab) || D.systems[0];
       canvasEl.innerHTML = `
         <div class="s-pad">
@@ -518,12 +515,12 @@
           ${footerHTML('Satu sistem belum siap berarti fasilitas belum boleh diterima — keempat sistem wajib lulus uji terpadu.', '★ Hero Golden Slide')}
         </div>`;
       startDataHallCanvas(document.getElementById('goldenCanvas'), state.sysTab, state.failoverTest);
-      canvasEl.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => { state.sysTab = b.dataset.sys; renderSlide(6); }));
-      document.getElementById('btnFailover').addEventListener('click', () => { state.failoverTest = !state.failoverTest; renderSlide(6); });
+      canvasEl.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => { state.sysTab = b.dataset.sys; renderSlide(5); }));
+      document.getElementById('btnFailover').addEventListener('click', () => { state.failoverTest = !state.failoverTest; renderSlide(5); });
       return;
     }
 
-    if (n === 7) {
+    if (n === 6) {
       const selWbs = D.wbs[state.wbsIdx] || D.wbs[0];
       canvasEl.innerHTML = `
         <div class="s-pad">
@@ -564,11 +561,11 @@
           </div>
           ${footerHTML('Setiap paket kerja punya pemilik internal & vendor eksplisit agar nol celah sebelum W17.', 'Bagus · Lampiran B (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-wbs]').forEach(b => b.addEventListener('click', () => { state.wbsIdx = Number(b.dataset.wbs); renderSlide(7); }));
+      canvasEl.querySelectorAll('[data-wbs]').forEach(b => b.addEventListener('click', () => { state.wbsIdx = Number(b.dataset.wbs); renderSlide(6); }));
       return;
     }
 
-    if (n === 8) {
+    if (n === 7) {
       const slip = state.ganttSlip;
       const finishWk = 24 + slip;
       const statusMsg = slip === 0
@@ -633,12 +630,12 @@
           </div>
           ${footerHTML('Keterlambatan sebelum W17 ditentukan cabang terlama; setelah W17 langsung menggeser serah terima W24.', 'Bagus · Interactive Gantt')}
         </div>`;
-      document.getElementById('btnCritOnly').addEventListener('click', () => { state.ganttCritOnly = !state.ganttCritOnly; renderSlide(8); });
-      canvasEl.querySelectorAll('[data-slip]').forEach(b => b.addEventListener('click', () => { state.ganttSlip = Number(b.dataset.slip); renderSlide(8); }));
+      document.getElementById('btnCritOnly').addEventListener('click', () => { state.ganttCritOnly = !state.ganttCritOnly; renderSlide(7); });
+      canvasEl.querySelectorAll('[data-slip]').forEach(b => b.addEventListener('click', () => { state.ganttSlip = Number(b.dataset.slip); renderSlide(7); }));
       return;
     }
 
-    if (n === 9) {
+    if (n === 8) {
       const mult = 1 + state.capexStress / 100;
       const capexNow = Math.round(3860 * mult);
       const kontLeft = Math.max(0, 386 - (capexNow - 3860));
@@ -709,12 +706,12 @@
           </div>
           ${footerHTML('Top 3 CAPEX (Prefab, Daya, Liquid Cooling) = 69,9%; puncak kas B5 wajib diamankan sejak W9.', 'Bagus · Lampiran C (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-stress]').forEach(b => b.addEventListener('click', () => { state.capexStress = Number(b.dataset.stress); renderSlide(9); }));
-      document.getElementById('btnCashB5').addEventListener('click', () => { state.cashDetail = !state.cashDetail; renderSlide(9); });
+      canvasEl.querySelectorAll('[data-stress]').forEach(b => b.addEventListener('click', () => { state.capexStress = Number(b.dataset.stress); renderSlide(8); }));
+      document.getElementById('btnCashB5').addEventListener('click', () => { state.cashDetail = !state.cashDetail; renderSlide(8); });
       return;
     }
 
-    if (n === 10) {
+    if (n === 9) {
       const sc = D.financialScenarios.find(x => x.id === state.finScenario) || D.financialScenarios[0];
       // Build dynamic SVG cumulative cash flow chart
       const svgW = 660, svgH = 290, padL = 56, padR = 24, padT = 24, padB = 34;
@@ -786,11 +783,11 @@
           </div>
           ${footerHTML('NPV dasar +USD 423,1 rb layak, namun sensitif terhadap pendapatan −5% & CAPEX +5%.', 'Prana · Lampiran A (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-fin]').forEach(b => b.addEventListener('click', () => { state.finScenario = b.dataset.fin; renderSlide(10); }));
+      canvasEl.querySelectorAll('[data-fin]').forEach(b => b.addEventListener('click', () => { state.finScenario = b.dataset.fin; renderSlide(9); }));
       return;
     }
 
-    if (n === 11) {
+    if (n === 10) {
       const roleObj = D.roles.find(r => r.code === state.roleFilter);
       const bars = roleObj ? roleObj.load.map(v => Math.round((v / 4) * 100)) : D.workloadTotals.map(v => Number(((v / 24) * 100).toFixed(1)));
       canvasEl.innerHTML = `
@@ -852,11 +849,11 @@
           </div>
           ${footerHTML('Puncak utilisasi B3 = 91,7% (22/24 mgg-org, nol overallocation); RACI tegas 1 Accountable.', 'Prana · Lampiran D (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => { state.roleFilter = b.dataset.role; renderSlide(11); }));
+      canvasEl.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => { state.roleFilter = b.dataset.role; renderSlide(10); }));
       return;
     }
 
-    if (n === 12) {
+    if (n === 11) {
       const selR = D.risks.find(r => r.id === state.selectedRisk) || D.risks[0];
       const scSel = selR.p * selR.i;
       const lvlSel = scSel >= 20 ? 'KRITIS' : (scSel >= 12 ? 'TINGGI' : 'SEDANG');
@@ -932,12 +929,12 @@
           </div>
           ${footerHTML('15 risiko (R01–R15) terpetakan penuh; 2 risiko kritis (R01 & R02) dimitigasi sebelum belanja besar W9.', 'Farhan · Lampiran E (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { state.selectedRisk = b.dataset.rid; renderSlide(12); }));
-      canvasEl.querySelectorAll('[data-rf]').forEach(b => b.addEventListener('click', () => { state.riskFilter = b.dataset.rf; renderSlide(12); }));
+      canvasEl.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', () => { state.selectedRisk = b.dataset.rid; renderSlide(11); }));
+      canvasEl.querySelectorAll('[data-rf]').forEach(b => b.addEventListener('click', () => { state.riskFilter = b.dataset.rf; renderSlide(11); }));
       return;
     }
 
-    if (n === 13) {
+    if (n === 12) {
       const evm = D.evm;
       const dial = (id, label, val, sub, pct, col) => {
         const r = 42, c = 2 * Math.PI * r, dash = c * Math.min(1, pct);
@@ -1019,12 +1016,12 @@
           </div>
           ${footerHTML('EAC USD 4.606 rb masih dalam batas investasi USD 4.704 rb melalui aksi korektif terukur.', 'Farhan · Lampiran F (Tekan Q)')}
         </div>`;
-      canvasEl.querySelectorAll('[data-evmf]').forEach(b => b.addEventListener('click', () => { state.evmFocus = b.dataset.evmf; renderSlide(13); }));
-      canvasEl.querySelectorAll('[data-ccb]').forEach(b => b.addEventListener('click', () => { state.ccbMode = b.dataset.ccb; renderSlide(13); }));
+      canvasEl.querySelectorAll('[data-evmf]').forEach(b => b.addEventListener('click', () => { state.evmFocus = b.dataset.evmf; renderSlide(12); }));
+      canvasEl.querySelectorAll('[data-ccb]').forEach(b => b.addEventListener('click', () => { state.ccbMode = b.dataset.ccb; renderSlide(12); }));
       return;
     }
 
-    if (n === 14) {
+    if (n === 13) {
       const pts = [
         ['01', '#0B3B42', 'Charter & Lingkup Tegas', 'Pilot data hall modular 500 kW IT (4 rak × 125 kW, PUE <= 1,25) fokus pada 4 sistem fasilitas terintegrasi dengan DoD uji beban 100% 4 jam.'],
         ['02', '#2F6FD0', 'Jadwal 24 Minggu & Jalur Kritis W17', 'Baseline serah terima W24 (18 Juni 2027, toleransi W26) dengan titik konvergensi 3 cabang paralel (M&E, modul prefab, fiber) pada akhir W17.'],
@@ -1053,44 +1050,51 @@
           </div>
           ${footerHTML('PAB-1 menjadi bukti validasi nyata sebelum replikasi ekosistem komputasi AI skala 10 GW.', 'Farhan · Keputusan Akhir')}
         </div>`;
-      document.getElementById('btnToThanks').addEventListener('click', () => goTo(15));
+      document.getElementById('btnToThanks').addEventListener('click', () => goTo(14));
       return;
     }
 
-    if (n === 15) {
+    if (n === 14) {
       canvasEl.innerHTML = `
         <div class="s-pad" style="justify-content:space-between;">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(245,241,230,0.2);padding-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(245,241,230,0.2);padding-bottom:10px;">
             <span style="font-family:var(--font-mono);font-size:11px;color:var(--gold-bright);">05 · CLOSING · KELOMPOK 2 · TELKOM UNIVERSITY JAKARTA</span>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light-sub);">SLIDE 15 / 15 (AKHIR PRESENTASI)</span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-light-sub);">SLIDE 14 / 14 (AKHIR PRESENTASI)</span>
           </div>
 
           <div style="text-align:center;max-width:880px;margin:0 auto;" class="rise d1">
-            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:2px;color:#52E3B6;margin-bottom:8px;">PAB-1 · PILOT DATA HALL MODULAR 500 kW IT</div>
-            <h1 style="font-family:var(--font-display);font-size:64px;line-height:1.05;margin-bottom:12px;">Terima Kasih</h1>
-            <p style="font-size:15px;color:var(--ink-light-sub);line-height:1.55;">Kami siap berdiskusi dan menjawab pertanyaan Bapak Dr. I Ketut Agung Enriko serta rekan-rekan sekalian.</p>
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:2px;color:#52E3B6;margin-bottom:6px;">PAB-1 · PILOT DATA HALL MODULAR 500 kW IT</div>
+            <h1 style="font-family:var(--font-display);font-size:58px;line-height:1.05;margin-bottom:10px;">Terima Kasih</h1>
+            <p style="font-size:14.5px;color:var(--ink-light-sub);line-height:1.5;">Kami siap berdiskusi dan menjawab pertanyaan Bapak Dr. I Ketut Agung Enriko serta rekan-rekan sekalian.</p>
           </div>
 
-          <div class="grid-2 rise d2" style="max-width:1020px;margin:0 auto;width:100%;">
+          <div class="grid-2 rise d2" style="max-width:1080px;margin:0 auto;width:100%;">
             <div class="card-teal">
               <div class="sec-lbl">DUA POIN RANGKUMAN UTAMA</div>
-              <p style="font-size:13px;line-height:1.55;color:var(--cream);">
+              <p style="font-size:12.5px;line-height:1.55;color:var(--cream);">
                 1. <b>Layak Teknis &amp; Finansial:</b> Pilot 500 kW IT (PUE &lt;= 1,25) selesai 24 minggu dengan NPV +USD 423,1 rb dan IRR 11,99%.<br/>
                 2. <b>Tiga Titik Kunci Keberhasilan:</b> Kunci slot M&amp;E/izin di W8–W9, jaga konvergensi W17, dan siapkan kas puncak B5 (USD 1.493,6 rb).
               </p>
             </div>
             <div class="card-teal">
               <div class="sec-lbl">NEXT STEP (MINGGU 1) &amp; BANK BUKTI Q&amp;A</div>
-              <p style="font-size:13px;line-height:1.55;color:var(--cream);margin-bottom:10px;">
-                Persetujuan Sponsor (<b>Mas Yanto</b>) pada <b>Gate G1 Charter (W1)</b> &amp; mobilisasi konsultan V2 menuju pembekuan BoD W7.
+              <p style="font-size:12.5px;line-height:1.55;color:var(--cream);margin-bottom:10px;">
+                Persetujuan Sponsor (<b>DOE · SODI &amp; SB Energy</b>) pada <b>Gate G1 Charter (W1)</b> &amp; mobilisasi konsultan V2 menuju BoD Freeze W7.
               </p>
-              <button class="sim-btn active" id="btnOpenQAEnd" style="width:100%;padding:9px;">Buka Bank Bukti Q&amp;A Opsional (Lampiran A–F) ↗</button>
+              <button class="sim-btn active" id="btnOpenQAEnd" style="width:100%;padding:8px;">Buka Bank Bukti Q&amp;A Opsional (Lampiran A–F) ↗</button>
             </div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(245,241,230,0.2);padding-top:12px;font-family:var(--font-mono);font-size:11px;color:var(--ink-light-sub);">
-            <span>Kelompok 2: Alonso · Bagus · Prana · Farhan (+ Mas Yanto Sponsor External)</span>
-            <span>S1 Teknik Telekomunikasi · Manajemen Proyek 2026/2027</span>
+          <div class="closing-roster rise d3">
+            ${D.team.map(m => `
+              <div class="cr-item">
+                <img class="cr-avatar" src="${m.photo}" alt="${m.name}" style="border-color:${m.color === '#0B3B42' ? '#52E3B6' : m.color};" />
+                <div style="min-width:0;">
+                  <div class="cr-code">${m.code}</div>
+                  <div class="cr-name">${m.name}</div>
+                  <div class="cr-sub">${m.shortRole}</div>
+                </div>
+              </div>`).join('')}
           </div>
         </div>`;
       document.getElementById('btnOpenQAEnd').addEventListener('click', () => openQAModal('A'));
@@ -1189,9 +1193,9 @@
     document.querySelectorAll('.rail-dot').forEach(dot => {
       const st = Number(dot.dataset.slide);
       dot.classList.toggle('active',
-        (st === 1 && n <= 3) || (st === 4 && n >= 4 && n <= 5) ||
-        (st === 6 && n >= 6 && n <= 10) || (st === 11 && n >= 11 && n <= 13) ||
-        (st === 14 && n >= 14));
+        (st === 1 && n <= 2) || (st === 3 && n >= 3 && n <= 4) ||
+        (st === 5 && n >= 5 && n <= 9) || (st === 10 && n >= 10 && n <= 12) ||
+        (st === 13 && n >= 13));
     });
     document.querySelectorAll('.idx-card').forEach(c => c.classList.toggle('active', Number(c.dataset.slide) === n));
     history.replaceState(null, '', `#${n}`);

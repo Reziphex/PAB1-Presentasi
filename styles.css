@@ -394,27 +394,49 @@ body.hud-hidden .stage-frame { width: min(100%, calc((100vh - 16px) * 16 / 9)); 
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .live-canvas-box canvas { width: 100%; height: 100%; display: block; }
 
-/* ==================== SLIDE 2 & 3: TEAM ROSTER ==================== */
+/* ==================== SLIDE 2: TEAM ROSTER WITH REAL PHOTOS ==================== */
 .team-card {
   background: var(--cream-card); border: 1px solid var(--cream-line); border-radius: 8px;
-  padding: 18px 15px; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
+  padding: 14px 13px; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
   cursor: pointer;
 }
-.team-card:hover { transform: translateY(-4px); border-color: var(--teal); }
-.team-top-bar { height: 5px; border-radius: 3px; margin-bottom: 14px; }
-.team-avatar {
-  width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
-  font-family: var(--font-display); font-size: 24px; color: #fff; margin: 4px auto 14px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+.team-card:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: 0 12px 26px rgba(11, 59, 66, 0.14); }
+.team-photo-wrap {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--cream-line); margin-bottom: 10px; background: #142126;
 }
-.team-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink-sub); text-align: center; }
-.team-name { font-family: var(--font-display); font-size: 16.5px; text-align: center; color: var(--ink); margin: 4px 0 3px; }
-.team-nim { font-family: var(--font-mono); font-size: 11px; color: var(--terra); text-align: center; margin-bottom: 12px; font-weight: 700; }
-.team-role { font-size: 12px; line-height: 1.48; color: var(--ink-sub); text-align: center; flex: 1; }
+.team-photo-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease;
+}
+.team-card:hover .team-photo-wrap img { transform: scale(1.04); }
+.team-code-badge {
+  position: absolute; top: 7px; left: 7px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  color: #fff; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.team-top-bar { height: 4px; border-radius: 2px; margin-bottom: 8px; }
+.team-name { font-family: var(--font-display); font-size: 15px; color: var(--ink); margin: 0 0 2px; line-height: 1.2; }
+.team-nim { font-family: var(--font-mono); font-size: 10px; color: var(--terra); margin-bottom: 7px; font-weight: 700; }
+.team-role { font-size: 11px; line-height: 1.42; color: var(--ink-sub); flex: 1; }
 .team-jump {
-  margin-top: 12px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-  color: var(--teal); background: #E9E3D4; padding: 6px; border-radius: 5px;
+  margin-top: 9px; text-align: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  color: var(--teal); background: #EAE4D5; padding: 5px; border-radius: 4px;
 }
+
+/* Closing Slide 14 Microplastic-Hunter-Style 5-Portrait Credits Strip */
+.closing-roster {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  background: rgba(7, 41, 46, 0.72); border: 1px solid rgba(245, 241, 230, 0.18);
+  border-radius: 8px; padding: 12px 14px;
+}
+.cr-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cr-avatar {
+  width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 2px solid var(--gold-bright); background: #0B1417;
+}
+.cr-code { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: #52E3B6; letter-spacing: 0.4px; }
+.cr-name { font-size: 12px; font-weight: 700; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-sub { font-size: 10px; color: var(--ink-light-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ==================== SLIDE 5: EXEC SUMMARY ROWS ==================== */
 .es-row {
