@@ -1,0 +1,149 @@
+[
+  {
+    "index": 1,
+    "image": "slides/slide-01.webp",
+    "title": "PAB-1: Pilot Data Hall Modular 500 kW IT",
+    "notes": "[OPENING · ALONSO · 0:00–0:20 · 20 dtk]\nCHECKLIST PERSIAPAN FINAL (DR. ENRIKO): [1] Executive Summary: Sl. 04 | [2] Golden Slide: Sl. 05–09 (4 mnt) | [3] Keterbacaan TV: >= 9.5 pt + Key Takeaway | [4] Latihan: cek cue waktu | [5] Durasi: tuntas 9:30 + 0:30 Q&A | [6] Q&A: Sl. 15–21.\n\nNASKAH: Selamat pagi/siang Bapak Dr. I Ketut Agung Enriko dan rekan-rekan. Kami dari Kelompok 2 mempresentasikan PAB-1: Pilot Data Hall Modular 500 kW IT di PORTS–Pike, Ohio. Tujuan kami membuktikan kelayakan teknis dan finansial pilot 24 minggu ini dalam 4 agenda: Konteks & Exec Summary, Golden Slide Solusi-Jadwal-Finansial, Tata Kelola & Risiko, serta Rekomendasi Akhir.",
+    "isAppendix": false
+  },
+  {
+    "index": 2,
+    "image": "slides/slide-02.webp",
+    "title": "Kelompok 2 & Pembagian Alur Presentasi 9:30 (+0:30 Q&A Buffer)",
+    "notes": "[OPENING · ALONSO · 0:20–0:30 · 10 dtk]\nPresentasi 9 menit 30 detik (+30 detik buffer Q&A) dibagi rata: saya Alonso membuka hingga Executive Summary dan Hero Golden Slide (0:00–2:55), Bagus mengulas WBS–Gantt–Biaya (2:55–5:05), Prana memaparkan NPV & RACI (5:05–6:50), lalu Farhan menutup dengan Risiko, EVM W16, dan keputusan akhir (6:50–9:30).",
+    "isAppendix": false
+  },
+  {
+    "index": 3,
+    "image": "slides/slide-03.webp",
+    "title": "PORTS–Pike 2026: Konteks Nyata Ekosistem AI Skala 10 GW",
+    "notes": "[BACKGROUND · ALONSO · 0:30–1:15 · 45 dtk]\nDi dunia nyata, kawasan eks-DOE PORTS seluas 3.777 acre di Piketon, Ohio telah mentransfer >350 acre ke SODI (Des 2025), groundbreaking Maret 2026 untuk ekosistem AI hingga 10 GW bersama SB Energy, OpenAI (8 GW, 800 MW pertama 2028), NVIDIA, dan AEP Ohio, serta masuk dashboard FAST-41 Juni 2026.\n\nMasalahnya: investasi gigawatt berisiko tinggi bila integrasi daya, liquid cooling, dan fiber belum teruji. PAB-1 memodelkan satu blok pilot modular 500 kW dalam 24 minggu (target 18 Juni 2027) sebagai validasi nyata.",
+    "isAppendix": false
+  },
+  {
+    "index": 4,
+    "image": "slides/slide-04.webp",
+    "title": "PAB-1 Layak Lanjut Bersyarat untuk Validasi Pilot 500 kW IT",
+    "notes": "[BACKGROUND · ALONSO · 1:15–2:00 · 45 dtk]\nExecutive Summary kami: rekomendasi CONDITIONAL GO (Lanjut Bersyarat). Investasi awal USD 4,704 juta (Rp77,62 M @ Rp16.500/USD) menghasilkan NPV +USD 423,1 ribu, IRR 11,99%, dan payback 5,73 tahun.\n\nKelima deliverable Manpro terkunci dalam satu baseline. Tiga syarat mutlak sebelum belanja besar: slot pabrik M&E V3 terkunci W9, izin tapak awal terbit W8, dan kesiapan dana puncak kas B5 USD 1.493,6 ribu.",
+    "isAppendix": false
+  },
+  {
+    "index": 5,
+    "image": "slides/slide-05.webp",
+    "title": "Solusi utama, cara kerja ringkas, & manfaat PAB-1 — klik tab 01–04 di kiri untuk menyorot spesifikasi tiap sistem.",
+    "notes": "[★ HERO GOLDEN SLIDE · ALONSO · 2:00–2:55 · 55 dtk]\nInilah GOLDEN SLIDE kami — inti solusi, cara kerja, dan hasil PAB-1. Empat tantangan pilot (beban 500 kW, densitas 125 kW/rak, risiko putus 1 rute fiber, dan integrasi lintas vendor) dijawab 4 sistem fasilitas terpadu: Daya N+1 & genset 1.000 kVA (V3), Liquid Cooling PUE ≤ 1,25 (V3), Dual Fiber physical diversity (V4), serta BMS/Safety dengan gerbang uji FAT–SAT–IST 100% beban 4 jam.\n\nHasil kuncinya jelas: selesai 24 minggu, PUE ≤ 1,25, dan NPV +USD 423,1 rb dengan batas lingkup tegas (GPU/server dan pembangkit kampus di luar lingkup). [Interaktif: klik tab 01–04 untuk spesifikasi tiap sistem.]",
+    "isAppendix": false
+  },
+  {
+    "index": 6,
+    "image": "slides/slide-06.webp",
+    "title": "Tujuh Fase WBS Mengunci Tiga Gate Keputusan Menuju Serah Terima W24",
+    "notes": "[★ GOLDEN SLIDE · BAGUS · 2:55–3:35 · 40 dtk]\nCara kerjanya kami pecah ke 7 fase WBS dari Inisiasi (W1–W3) hingga Serah Terima (W24), dengan kepemilikan internal dan vendor eksplisit di tiap paket kerja. Tiga gate keputusan mengawal progres — G1 Charter (W1), G2 Desain Final (W11), dan G3 Siap SAT (W20) — plus pembekuan BoD di W7 dan titik temu W17. Detail WBS Dictionary paket kritis ada di Lampiran B.",
+    "isAppendix": false
+  },
+  {
+    "index": 7,
+    "image": "slides/slide-07.webp",
+    "title": "Tiga Cabang Paralel Bertemu di Akhir W17 Sebagai Penentu Jadwal W24",
+    "notes": "[★ GOLDEN SLIDE · BAGUS · 3:35–4:20 · 45 dtk]\nPada Gantt 24 minggu ini, batang terracotta menandai jalur kritis (float = 0). Kunci seluruh jadwal ada di konvergensi akhir W17: peralatan M&E V3 (W10–W17), modul prefab V1 (W10–W17), dan jalur fiber V4 (W12–W17) wajib bertemu tepat waktu agar instalasi W18–W20 dan uji SAT/IST W21–W23 selesai di W24 (18 Juni 2027) tanpa memakan pita toleransi W25–W26. [Interaktif: klik tombol Uji Dampak W17 di kanan bawah.]",
+    "isAppendix": false
+  },
+  {
+    "index": 8,
+    "image": "slides/slide-08.webp",
+    "title": "Tiga Paket Teratas Menguasai 69,9% CAPEX dengan Puncak Kas di B5",
+    "notes": "[★ GOLDEN SLIDE · BAGUS · 4:20–5:05 · 45 dtk]\nInvestasi I0 USD 4,704 juta terdiri dari CAPEX langsung USD 3.860 ribu (82,1%), OPEX proyek USD 458 ribu (9,7%), dan kontingensi 10% USD 386 ribu (8,2%). Tiga paket teratas — Prefab V1, Daya V3, dan Liquid Cooling V3 — menyerap 69,9% CAPEX. Pada grafik kanan, puncak arus kas terjadi di B5 (W17–W20) sebesar USD 1.493,6 ribu (34,6% BAC USD 4.318 ribu). [Interaktif: klik tombol Rincian Cash Call B5; TCO lengkap di Lampiran C.]",
+    "isAppendix": false
+  },
+  {
+    "index": 9,
+    "image": "slides/slide-09.webp",
+    "title": "Investasi Layak pada Skenario Dasar, Namun Sensitif Terhadap Pendapatan",
+    "notes": "[★ GOLDEN SLIDE · PRANA · 5:05–6:00 · 55 dtk]\nMenutup fase Golden Slide, inilah hasil & simulasi finansial 10 tahun (diskonto 10%, tarif USD 220/kW/bulan, utilisasi T1 80%, T2–T10 100%, reinvestasi T6 USD 180 rb): NPV dasar +USD 423,1 ribu, IRR 11,99%, ROI 79,76%, dan kurva melintasi titik impas pada 5,73 tahun.\n\nNamun sensitivitas menunjukkan margin tipis: pendapatan turun 5% memangkas NPV ke +USD 29,5 ribu, dan bila CAPEX naik 5% bersamaan, NPV negatif −USD 182,8 ribu. [Interaktif: klik tombol 3 skenario di panel kanan; tabel DCF lengkap di Lampiran A.]",
+    "isAppendix": false
+  },
+  {
+    "index": 10,
+    "image": "slides/slide-10.webp",
+    "title": "Enam Fungsi Internal dan Empat Vendor Menjaga Beban Puncak di 91,7%",
+    "notes": "[SOLUTION & IMPACT · PRANA · 6:00–6:50 · 50 dtk]\nMasuk fase implementasi & dampak: 6 peran internal (107 minggu-orang, USD 258 ribu) mengawal 4 vendor eksternal (V1–V4) pemegang 97,7% CAPEX langsung (USD 3.770 ribu). Utilisasi memuncak aman di B3 pada 91,7% (22/24 mgg-org, nol overallocation). Matriks RACI menerapkan satu huruf A (Accountable) per deliverable: Sponsor di Charter & Handover, ME di Desain/M&E/Uji, CM di Tapak/Modul, dan NW di Fiber/BMS. (Detail di Lampiran D.)",
+    "isAppendix": false
+  },
+  {
+    "index": 11,
+    "image": "slides/slide-11.webp",
+    "title": "Dua Risiko Kritis Skor 20/25 Memerlukan Mitigasi Awal Sebelum W9",
+    "notes": "[SOLUTION & IMPACT · FARHAN · 6:50–7:40 · 50 dtk]\nSebanyak 15 risiko terukur dipetakan di Risk Matrix 5×5: 2 Kritis skor 20 (R01 Keterlambatan M&E & R02 Izin Tapak), 5 Tinggi skor 12–15 (termasuk R03 Daya Kampus & R09 Kegagalan IST), dan 8 Sedang skor 8–10 (Top 8 = 67,4% total skor). Animasi kanan bawah memperlihatkan simulasi: keterlambatan M&E +1 minggu di W17 mendorong instalasi ke W19 dan handover ke W25, menyisakan hanya 1 minggu penyangga ke batas W26. (Full register: Lampiran E.)",
+    "isAppendix": false
+  },
+  {
+    "index": 12,
+    "image": "slides/slide-12.webp",
+    "title": "Gerbang Uji FAT–SAT–IST dan Kendali EVM W16 Menjaga Mutu & Baseline",
+    "notes": "[SOLUTION & IMPACT · FARHAN · 7:40–8:30 · 50 dtk]\nMutu dikawal 4 gerbang berurutan: FAT pabrik (W14–W16), SAT per sistem (W21–W22), IST beban penuh 100% selama 4 jam (W23), dan Handover W24. Simulasi EVM Minggu 16 (BAC 4.318; PV 2.100; EV 1.950; AC 2.080) menghasilkan SPI 0,929 dan CPI 0,938 (< 0,95), namun EAC USD 4.606 ribu masih di bawah total dana USD 4.704 ribu (sisa buffer USD 98 ribu). Wewenang PM ≤ USD 25 ribu tanpa geser W24; selebihnya ke CCB/Sponsor. [Klik dial SPI/CPI untuk sorot aksi korektif; detail di Lampiran F.]",
+    "isAppendix": false
+  },
+  {
+    "index": 13,
+    "image": "slides/slide-13.webp",
+    "title": "Lima deliverable terhubung 100% mendukung keputusan Conditional GO menuju replikasi skala 10 GW.",
+    "notes": "[CLOSING · FARHAN · 8:30–9:15 · 45 dtk]\nSebagai rangkuman dan keputusan akhir: 5/5 deliverable Manpro terverifikasi konsisten mendukung CONDITIONAL GO dengan 4 prasyarat (tapak & izin W8, daya & slot M&E V3 W9, BoD beku W7, serta validasi tarif & puncak kas B5) dan 3 fokus eksekusi: lindungi titik temu W17, luluskan SAT–IST 100% 4 jam di W24, lalu jadikan kinerja aktual PAB-1 dasar replikasi kluster MW menuju kampus 10 GW.",
+    "isAppendix": false
+  },
+  {
+    "index": 14,
+    "image": "slides/slide-14.webp",
+    "title": "Terima Kasih",
+    "notes": "[CLOSING · FARHAN · 9:15–9:30 · 15 dtk  |  SISA 0:30 Q&A BUFFER (9:30–10:00)]\nRangkuman 2 pesan utama: PAB-1 layak secara teknis & finansial, dan kunci keberhasilannya ada di W9 (slot/izin), W17 (konvergensi), dan B5 (kas). Next step: persetujuan Sponsor untuk Gate G1 Charter & pembekuan BoD W7. Terima kasih Bapak Dr. I Ketut Agung Enriko dan rekan-rekan — kami siap berdiskusi di sesi Q&A!",
+    "isAppendix": false
+  },
+  {
+    "index": 15,
+    "image": "slides/slide-15.webp",
+    "title": "Seluruh perhitungan DCF T0–T10, WBS Dictionary, TCO, komunikasi, 15 risiko, & rumus EVM terisi 100%.",
+    "notes": "[Q&A BUFFER · 9:30–10:00 · HUB BANK BUKTI]\nAnggap Q&A sebagai dialog untuk memperkuat ide! Klik salah satu dari 6 kartu Lampiran (A–F) untuk langsung membuka bukti DCF T0–T10, WBS Dictionary, TCO & Arus Kas, Workload & Comm Plan, 15-Risk Register, atau Rumus EVM & CCB.",
+    "isAppendix": true
+  },
+  {
+    "index": 16,
+    "image": "slides/slide-16.webp",
+    "title": "Arus Kas Terdiskonto 10 Tahun Mengonfirmasi NPV +USD 423,1 rb",
+    "notes": "[LAMPIRAN A · Q&A FINANSIAL] Tabel arus kas terdiskonto T0–T10 dan verifikasi rumus NPV (+USD 423,1 rb), IRR (11,99%), Payback (5,73 thn), & ROI (79,76%).",
+    "isAppendix": true
+  },
+  {
+    "index": 17,
+    "image": "slides/slide-17.webp",
+    "title": "WBS Dictionary Mengunci Output dan Kriteria Terima Paket Kritis",
+    "notes": "[LAMPIRAN B · Q&A WBS] Pohon 7 fase WBS lengkap dan WBS Dictionary tiga paket kritis: 3.4 (Fabrikasi M&E), 5.1–5.3 (Instalasi), & 6.1–6.2 (SAT–IST).",
+    "isAppendix": true
+  },
+  {
+    "index": 18,
+    "image": "slides/slide-18.webp",
+    "title": "Total Cost of Ownership 10 Tahun Mencapai USD 9.184 rb",
+    "notes": "[LAMPIRAN C · Q&A BIAYA] Breakdown TCO 10 tahun (USD 9.184 rb) dan arus kas proyek bulanan B1–B6 (BAC USD 4.318 rb, puncak B5 USD 1.493,6 rb).",
+    "isAppendix": true
+  },
+  {
+    "index": 19,
+    "image": "slides/slide-19.webp",
+    "title": "Beban Kerja 6 Peran Terkendali dengan 15 Kanal Internal dan 55 Total",
+    "notes": "[LAMPIRAN D · Q&A SDM & KOMUNIKASI] Beban kerja 6 peran × 6 bulan (puncak B3 91,7%, nol overallocation) & Communication Plan (15 kanal internal / 55 total).",
+    "isAppendix": true
+  },
+  {
+    "index": 20,
+    "image": "slides/slide-20.webp",
+    "title": "Daftar Lengkap 15 Risiko Terukur Beserta Pemilik dan Mitigasinya",
+    "notes": "[LAMPIRAN E · Q&A RISIKO] Daftar lengkap 15 risiko terukur (R01–R15: 2 Kritis, 5 Tinggi, 8 Sedang) selaras 1:1 dengan koordinat Risk Matrix 5×5 Slide 11.",
+    "isAppendix": true
+  },
+  {
+    "index": 21,
+    "image": "slides/slide-21.webp",
+    "title": "Verifikasi Matematis EVM W16, Alur CCB & Kepatuhan 5 Deliverable",
+    "notes": "[LAMPIRAN F · Q&A EVM & CCB] Verifikasi matematis EVM W16 (SPI 0,929, CPI 0,938, EAC 4.606 rb), Flowchart Keputusan Change Control, 3 aksi korektif, & checklist 5 deliverable.",
+    "isAppendix": true
+  }
+]
