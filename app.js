@@ -154,9 +154,7 @@
       box.style.top = `${v.top}%`;
       box.style.width = `${v.width}%`;
       box.style.height = `${v.height}%`;
-      box.innerHTML = `
-        <video src="${v.src}" autoplay loop muted playsinline preload="auto"></video>
-        <span class="vid-live-tag">LIVE ANIMATION</span>`;
+      box.innerHTML = `<video src="${v.src}" autoplay loop muted playsinline preload="auto"></video>`;
       videoLayer.appendChild(box);
       const vidEl = box.querySelector('video');
       vidEl.play().catch(() => {});

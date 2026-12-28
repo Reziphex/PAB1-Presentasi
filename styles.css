@@ -169,8 +169,7 @@ body.hud-hidden .stage-frame { width: min(100%, calc((100vh - 16px) * 16 / 9)); 
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
 }
 .canva-video-box {
-  position: absolute; overflow: hidden; border-radius: 4px;
-  box-shadow: 0 0 0 1px rgba(234, 179, 75, 0.25);
+  position: absolute; overflow: hidden;
   animation: videoFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .canva-video-box video {
